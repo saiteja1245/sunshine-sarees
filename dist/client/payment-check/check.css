@@ -1,0 +1,14 @@
+:root{color-scheme:light;background:#f4eee5;color:#2e211c;font:100%/1.55 Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,6vw,64px)}
+main{width:min(100%,34rem);padding:clamp(24px,7vw,56px);border:1px solid #d6c7b6;background:#fffaf3}
+.brand{margin:0;color:#754e39;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em}
+h1{font:400 clamp(2rem,9vw,3.5rem)/1.1 Georgia,serif;margin:12px 0;color:#532c36}
+.description{margin:0 0 22px}
+#check-status{min-height:26px;margin:0 0 14px;font-weight:600;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions :is(button,a){display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:8px 16px;background:#532c36;border:1px solid #532c36;color:#fffaf4;text-decoration:none;font:600 1rem/1.4 Arial,sans-serif;cursor:pointer}
+.actions .secondary{background:transparent;color:#532c36}
+.actions :is(button,a):focus-visible{outline:2px solid #916338;outline-offset:3px}
+.actions button:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
