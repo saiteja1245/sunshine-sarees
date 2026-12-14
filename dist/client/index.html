@@ -1,0 +1,384 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#381a2b"><meta name="description" content="Shop Sunshine Sarees collections of handloom sarees, dupattas, suits and jewellery."><title>Sunshine Sarees</title><link rel="icon" type="image/png" sizes="16x16" href="/sunshine-tab-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/sunshine-tab-32.png"><script>
+{
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation?.type === 'reload' && ['#main-start', '#saree-edit', '#account'].includes(location.hash)) {
+    const start = new URL(location.href);
+    start.hash = '';
+    history.replaceState(history.state, '', start);
+  }
+  const pageClasses = document.documentElement.classList;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reducedMotion.matches && !/^#\/.+/.test(location.hash)) pageClasses.add('entrance-home');
+  if (!reducedMotion.matches && navigation?.type!=='back_forward' && (!location.hash || location.hash === '#/')) {
+    pageClasses.add('crest-intro');
+    const finishIntro = () => {
+      if (!pageClasses.contains('crest-intro')) return;
+      pageClasses.remove('crest-intro');
+    };
+    const timeout = setTimeout(finishIntro, 2800);
+    document.addEventListener('animationend', event => {
+      if (event.target.id === 'crest-loader' && event.animationName === 'crest-exit') {
+        clearTimeout(timeout);
+        finishIntro();
+      }
+    });
+    reducedMotion.addEventListener('change', finishIntro, { once: true });
+  }
+}
+</script><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/store.css?refinements=17"><link rel="stylesheet" href="/saree-edit.css?refinements=6"><link rel="stylesheet" href="/atelier.css?refinements=8"><script src="/store.js?refinements=15" defer></script><script src="/account.js?account=10" defer></script><script src="/saree-edit.js?refinements=6" defer></script><script src="/atelier.js" defer></script></head><body>
+<div class="crest-loader" id="crest-loader" aria-hidden="true">
+  <div class="loader-lockup">
+    <div class="loader-oval">
+      <div class="loader-oval__face"><span>ESTD.</span><strong>SS</strong><span>2026</span></div>
+      <div class="loader-oval__fill">
+        <div class="loader-oval__face"><span>ESTD.</span><strong>SS</strong><span>2026</span></div>
+      </div>
+    </div>
+    <span class="loader-brand">Sunshine Sarees</span>
+  </div>
+</div>
+<a class="skip" href="#main-start">Skip to content</a>
+<div class="storefront-header">
+<div class="announcement"><span>Discover our handwoven sarees, silk ensembles and artisanal jewellery</span><a href="#/collections">Explore all collections</a></div>
+<header class="header">
+  <div class="header-top">
+    <div class="header-tools"><button class="mobile-toggle icon" id="open-menu" aria-label="Open departments" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><button class="icon" id="open-search" aria-label="Search our site"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
+    <a aria-label="Sunshine Sarees home" class="wordmark" href="#/">
+      <img class="wordmark-logo" src="/sunshine-emblem.png" width="128" height="128" alt="">
+      <span>Sunshine Sarees</span><small>Handcrafted for you</small>
+    </a>
+    <div class="header-tools right"><button class="icon" id="open-account" aria-label="Customer account"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><circle cx="12" cy="6.5" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2z"/></svg><span id="account-name" hidden></span></button><button class="icon" id="open-bag" aria-label="Shopping bag"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 8h16l1.5 13h-19L4 8Zm4 1V6a4 4 0 0 1 8 0v3"/></svg><span id="bag-count"></span></button></div>
+  </div>
+  <nav class="navigation" id="departments" aria-label="Shop departments"><details class="nav-group"><summary>Sarees</summary><div class="mega"><strong>Shop by Weave</strong><a href="#/collections/new-arrivals-the-timeless-banarasi-edit">New Arrivals</a><a href="#/collections/all-sarees-view-our-collection-of-finest-handloom-sarees-from-india">All Sarees</a><a href="#/collections/banarasi-saree">Banarasi Sarees</a><a href="#/collections/enchanted-garden-hand-embroidered-parsi-gara-sarees-and-accessories">Parsi Gara Sarees</a><a href="#/collections/hand-embroidered-sarees">Hand Embroidered Sarees</a><a href="#/collections/kanjivaram-sarees">Kanjvaram Sarees</a><a href="#/collections/baluchari-sarees-from-banaras">Baluchari Sarees</a><a href="#/collections/handwoven-chanderi-sarees">Chanderi Sarees</a><a href="#/collections/patola-sarees-from-gujarat">Ikat Patola Sarees</a><strong>Shop by Collection</strong><a href="#/collections/cotton-and-muslin-jamdani-sarees">Labonya - Dhakai Jamdani Sarees</a><a href="#/collections/hand-batik-sarees-on-pure-mulberry-silk">Batik Sarees</a><a href="#/collections/madhubani-saree">Madhubani Sarees</a><a href="#/collections/fine-kora-silk-banarasi-sarees">Kora Sarees</a><a href="#/collections/hand-woven-experimental-sarees-and-dupatta-from-odisha">Odisha Ikat Sarees</a><a href="#/collections/thea-versatile-lightweight-sarees-prestitched">Thea</a><a href="#/collections/antique-zari-borders-saris">The Heirloom Vault</a><a href="#/collections/hand-embroidered-sarees">Hand Embroidered Sarees</a><a href="#/collections/kanjivaram-sarees">Kanjivaram Silk Sarees</a><a href="#/collections">All collections</a></div></details><details class="nav-group"><summary>Dupattas</summary><div class="mega"><strong>Shop by Weave</strong><a href="#/collections/new-arrivals-the-art-of-banarasi-weaves">New Arrivals</a><a href="#/collections/handcrafted-dupattas-elegance-in-every-thread">All Dupattas</a><a href="#/collections/banarasi-dupatta">Banarasi Dupattas</a><a href="#/collections/hand-embroidered-dupattas">Hand Embroidered Dupattas</a><a href="#/collections/handcrafted-velvet-doshalas">Doshalas</a><a href="#/collections/handcrafted-velvet-doshalas">Doshalas</a><a href="#/collections/madhubani-artisanal-dupattas-for-everyday-elegance">Madhubani Dupattas</a><a href="#/collections">All collections</a></div></details><a class="nav-entry" href="#/collections/blouses">Blouses</a><details class="nav-group"><summary>Lehengas</summary><div class="mega"><a href="#/collections/stitched-lehenga">Stitched Lehengas</a><a href="#/collections/banarasi-lehangas">Banarasi Lehenga Panels</a><a href="#/collections">All collections</a></div></details><details class="nav-group"><summary>Suits</summary><div class="mega"><a href="#/collections/new-arrivals-the-art-of-stitched-elegance">New Arrivals</a><a href="#/collections/silk-route-apparels-in-fine-silk">All Suits</a><a href="#/collections/handcrafted-chanderi-ensembles">Chanderi Silk Suits</a><a href="#/collections/handcrafted-tissue-silk-ensembles">Tissue Silk Suits</a><a href="#/collections/handcrafted-pure-silk-ensembles">Pure Silk Suits</a><a href="#/collections/elegant-printed-kurta-set">Hand Block Suits</a><a href="#/collections/handcrafted-velvet-ensembles">Velvet Suits</a><strong>Dresses</strong><a href="#/collections/thea-high-summer-24-soulful-summer-staples-in-breathe-easy-fabrics">Thea - High Summer 2024</a><a href="#/collections/kaftans">Kaftans</a><a href="#/collections/unstitched-suits">Unstitched Suit Sets</a><strong>Shop by Collection</strong><a href="#/collections/antara">Antara</a><a href="#/collections/ghazal-the-poetic-muse-women-s-wear-suit-collection">Ghazal</a><a href="#/collections/abhisarika-crafted-for-the-woman-who-redefines-conventions-with-grace">Abhisarika</a><a href="#/collections/aarambh-new-beginnings-handcrafted-ensembles">Aarambh</a><a href="#/collections/makhmal">Makhmal</a><a href="#/collections/mehrunisa-playful-silhouttes-that-define-you">Mehrunisa</a><a href="#/collections/mastani-celebrating-eternal-grace-individuality-and-the-free-spirit">Mastani</a><a href="#/collections/manjari-a-magical-emotion-handmade-suit-set">Manjari</a><a href="#/collections/noorie-nostalgia-driven-old-classics">Noorie</a><a href="#/collections/phagun-a-spring-collective-handcrafted-chanderi-suits">Phagun</a><a href="#/collections/ojaswi-artisanal-collection">Ojaswi</a><a href="#/collections/kashi-ka-brocade-collection">Kashika</a><a href="#/collections">All collections</a></div></details><details class="nav-group"><summary>Jewellery</summary><div class="mega"><a href="#/collections/new-arrivals-the-luxury-jewellery-edit">New Arrivals</a><a href="#/collections/statement-jewellery">All Jewellery</a><a href="#/collections/hand-crafted-earrings">Earrings</a><a href="#/collections/polki-kundan-handmade-necklaces-in-silver-with-gold-plating">Necklaces</a><a href="#/collections/silver-rings-with-gold-plating">Rings</a><a href="#/collections/gold-plated-silver-bangles-with-moissanite-polki-and-kundan">Bangles</a><a href="#/collections/oxidised-pure-silver-jewellery">Vintage Jewellery</a><a href="#/collections">All collections</a></div></details><a class="nav-entry" href="#/collections/pashmina-shawls">Pashminas</a><a class="nav-entry" href="#/collections/tatva">Menswear</a><a class="nav-entry" href="#/collections/sandook-handloom-fabrics-in-pure-silks">Fabrics</a></nav>
+</header>
+</div>
+<main id="main-start" tabindex="-1"><div id="home">
+
+<section class="gate-track" id="gate-track" aria-label="Sunshine Sarees entrance">
+  <div class="gate-sticky">
+    <div class="hero-stage" id="hero-stage"><div class="hero" aria-label="Campaigns">
+<div id="hero-track" class="hero-track"><a class="hero-slide" href="#/collections/hand-embroidered-dupattas" aria-label="Hand-embroidered Dupattas"><picture><source media="(max-width: 699px)" srcset="/media/4786e3207d86bb7ae0.jpg" width="750" height="1100"><img src="/media/6db452bef6750226eb.jpg" width="1920" height="800" alt="Hand-embroidered Dupattas" fetchpriority="high"></picture></a><a class="hero-slide" href="#/collections/banarasi-saree" aria-label="Banarasi Sarees"><picture><source media="(max-width: 699px)" srcset="/media/c4d9d058cc3df1f0a9.jpg" width="750" height="1100"><img src="/media/aa5267c487b0e48196.jpg" width="1920" height="1080" alt="Banarasi Sarees" fetchpriority="high"></picture></a><a class="hero-slide hero-slide--suits" href="#/collections/silk-route-apparels-in-fine-silk" aria-label="Silk Route Suits"><div class="hero-suits-art"><div class="hero-suits-frame"><picture><source media="(max-width: 699px)" srcset="/media/d59456adc560ec9f90.jpg" width="750" height="1100"><img src="/media/12b924eedfd90dab92.jpg" width="1920" height="1080" alt="Silk Route Suits" fetchpriority="high"></picture><span class="hero-suits-copy" aria-hidden="true">Silk suits<br>for celebrations</span></div></div></a><a class="hero-slide" href="#/collections/collections-arashi-shibori-silk-sarees" aria-label="Aikya Silk Sarees"><picture><source media="(max-width: 699px)" srcset="/media/22d2e2526e93002ca8.jpg" width="750" height="1100"><img src="/media/eae1e0ae57090e9bd7.jpg" width="1672" height="941" alt="Aikya Silk Sarees" fetchpriority="high"></picture></a><a class="hero-slide" href="#/collections/antara" aria-label="Antara"><picture><source media="(max-width: 699px)" srcset="/media/a7b5d3d417c17a9e0b.jpg" width="750" height="1100"><img src="/media/1d5f83b580e057ce21.jpg" width="1920" height="800" alt="Antara" fetchpriority="high"></picture></a></div>
+  <button class="hero-arrow prev" type="button" data-step="-1" aria-label="Previous campaign">‹</button>
+  <button class="hero-arrow next" type="button" data-step="1" aria-label="Next campaign">›</button>
+  <div class="hero-dots"><button aria-label="View slide 1" data-slide="0"></button><button aria-label="View slide 2" data-slide="1"></button><button aria-label="View slide 3" data-slide="2"></button><button aria-label="View slide 4" data-slide="3"></button><button aria-label="View slide 5" data-slide="4"></button><button id="pause-campaigns" aria-label="Pause campaigns">Ⅱ</button></div>
+</div>
+    </div>
+
+    <div class="gate-overlay" id="gate-overlay">
+          <svg class="gate-facade" viewbox="0 0 400 700" fill="none" stroke="#FFFFFF" stroke-width="0.8" aria-hidden="true">
+            <path d="M20 680V140h320v540M60 680V260a90 90 0 0 1 180 0v420M100 680V300a50 50 0 0 1 100 0v380M20 200h320M20 140l160-80 160 80"></path>
+            <circle cx="150" cy="170" r="18"></circle>
+          </svg>
+
+          <button type="button" class="scroll-cue" id="scroll-to-enter">
+            <span>Scroll to Enter</span>
+            <span class="scroll-cue__line"></span>
+          </button>
+
+          <div class="gate-doors" aria-hidden="true">
+            <svg class="gate-leaf" id="gate-left" viewbox="0 0 190 440" fill="none" stroke="rgba(255,220,220,0.62)" stroke-width="1.2">
+              <path d="M10 430V60M10 60l6-16 6 16M16 44V24M22 430V60"></path>
+              <path d="M26 424V132C26 68 92 24 186 16V424H26Z"></path>
+              <path d="M40 424V142C40 84 98 44 176 36V424"></path>
+              <path d="M68 424V76M104 424V52M140 424V40"></path>
+              <path d="M40 226h136M40 338h136"></path>
+              <circle cx="104" cy="156" r="22"></circle>
+              <path d="M82 156c14-14 30-14 44 0M82 282c14-18 30-18 44 0"></path>
+            </svg>
+            <svg class="gate-leaf gate-leaf--right" id="gate-right" viewbox="0 0 190 440" fill="none" stroke="rgba(255,220,220,0.62)" stroke-width="1.2">
+              <path d="M180 430V60M180 60l-6-16-6 16M174 44V24M168 430V60"></path>
+              <path d="M164 424V132C164 68 98 24 4 16V424H164Z"></path>
+              <path d="M150 424V142C150 84 92 44 14 36V424"></path>
+              <path d="M122 424V76M86 424V52M50 424V40"></path>
+              <path d="M14 226h136M14 338h136"></path>
+              <circle cx="86" cy="156" r="22"></circle>
+              <path d="M64 156c14-14 30-14 44 0M64 282c14-18 30-18 44 0"></path>
+            </svg>
+          </div>
+
+          <span class="gate-signature">Sunshine Sarees</span>
+        </div>
+
+  </div>
+</section>
+<section class="hero-type atelier-entry" id="hero-type" aria-labelledby="campaign-title">
+  <div class="atelier-entry-inner">
+    <div class="atelier-entry-copy">
+      <p class="hero-type__detail">Handwoven Sarees</p>
+      <h1 id="campaign-title"><span class="hero-word">Redefining</span> <span class="hero-word">Experiential</span> <span class="hero-word">Luxury</span></h1>
+      <p class="atelier-intro" data-scroll-lit>Explore the drape, weave and finishing details of sarees from Banaras, Kanchipuram, Chanderi and beyond.</p>
+      <div class="atelier-entry-actions">
+        <a class="gate-shop" href="#/collections/all-sarees-view-our-collection-of-finest-handloom-sarees-from-india">Shop Sarees</a>
+        <a class="atelier-text-link" href="#saree-edit" data-atelier-jump>See the scrolling cards</a>
+      </div>
+    </div>
+    <figure class="atelier-feature">
+      <a class="atelier-feature-image" href="#/products/yellow-pure-katan-silk-banarasi-cutwork-meenakari-jaal-saree" aria-label="View the Golden Meenakari saree">
+        <img class="is-current" data-atelier-photo="drape" src="/media/saree-edit/9725392027905-1.webp" alt="Golden Meenakari Banarasi saree, full drape" loading="lazy" decoding="async">
+        <img data-atelier-photo="detail" src="/media/saree-edit/9725392027905-2.webp" alt="Gold silk and meenakari detail on the Banarasi saree" loading="lazy" decoding="async" aria-hidden="true">
+      </a>
+      <figcaption class="atelier-feature-caption">
+        <span>Golden Meenakari</span>
+        <div class="atelier-photo-actions" aria-label="Featured saree views">
+          <button type="button" data-feature-view="drape" aria-pressed="true">Drape</button>
+          <button type="button" data-feature-view="detail" aria-pressed="false">Detail</button>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="saree-edit" id="saree-edit" tabindex="-1" data-material="banarasi" aria-labelledby="saree-edit-title">
+  <div class="saree-edit-inner">
+    <header class="saree-edit-heading">
+      <h2 id="saree-edit-title">The Saree Edit</h2>
+      <p>Choose a weave. Scroll through the drape and details, or select a frame.</p>
+    </header>
+    <div class="saree-dock" role="tablist" aria-label="Choose a saree">
+        <button class="saree-tab" id="saree-tab-0" type="button" role="tab" aria-selected="true" aria-controls="saree-panel-0" tabindex="0">
+          <span class="saree-tile"><img src="/media/saree-edit/9725392027905-1.webp" alt="" loading="lazy" decoding="async"></span>
+          <span>Banarasi</span>
+        </button>
+        <button class="saree-tab" id="saree-tab-1" type="button" role="tab" aria-selected="false" aria-controls="saree-panel-1" tabindex="-1">
+          <span class="saree-tile"><img src="/media/saree-edit/8953504104705-1.webp?retouch=1" alt="" loading="lazy" decoding="async"></span>
+          <span>Kanjivaram</span>
+        </button>
+        <button class="saree-tab" id="saree-tab-2" type="button" role="tab" aria-selected="false" aria-controls="saree-panel-2" tabindex="-1">
+          <span class="saree-tile"><img src="/media/saree-edit/8608164512001-1.webp?retouch=1" alt="" loading="lazy" decoding="async"></span>
+          <span>Chanderi</span>
+        </button>
+        <button class="saree-tab" id="saree-tab-3" type="button" role="tab" aria-selected="false" aria-controls="saree-panel-3" tabindex="-1">
+          <span class="saree-tile"><img src="/media/saree-edit/9347276505345-1.webp?retouch=1" alt="" loading="lazy" decoding="async"></span>
+          <span>Organza</span>
+        </button>
+        <button class="saree-tab" id="saree-tab-4" type="button" role="tab" aria-selected="false" aria-controls="saree-panel-4" tabindex="-1">
+          <span class="saree-tile"><img src="/media/saree-edit/9725391831297-1.webp" alt="" loading="lazy" decoding="async"></span>
+          <span>Tissue</span>
+        </button>
+    </div>
+    <div class="saree-previews saree-film" id="saree-film">
+      <article class="saree-preview" id="saree-panel-0" data-world="banarasi" role="tabpanel" aria-labelledby="saree-tab-0">
+        <div class="film-stage">
+          <div class="film-viewport">
+            <div class="film-card" data-frame="0">
+              <img src="/media/saree-edit/9725392027905-1.webp" alt="Yellow Pure Katan Silk Banarasi Cutwork Meenakari Jaal Saree" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card is-detail" data-frame="1" aria-hidden="true">
+              <img src="/media/saree-edit/9725392027905-2.webp" alt="Close crop of Yellow Pure Katan Silk Banarasi Cutwork Meenakari Jaal Saree" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="2" aria-hidden="true">
+              <img src="/media/saree-edit/9725392027905-2.webp" alt="Alternate view of Yellow Pure Katan Silk Banarasi Cutwork Meenakari Jaal Saree" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="3" aria-hidden="true">
+              <img src="/media/saree-edit/9725392027905-1.webp" alt="Yellow Pure Katan Silk Banarasi Cutwork Meenakari Jaal Saree" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="film-controls" role="group" aria-label="Saree photo views">
+          <button type="button" data-chapter="0" aria-pressed="true">Full drape</button>
+          <button type="button" data-chapter="1" aria-pressed="false">Weave detail</button>
+          <button type="button" data-chapter="2" aria-pressed="false">Alternate view</button>
+          <button type="button" data-chapter="3" aria-pressed="false">Saree details</button>
+          </div>
+        </div>
+        <div class="saree-caption">
+          <p class="saree-weave">Banarasi</p>
+          <h3>Golden Meenakari</h3>
+          <div class="film-notes">
+            <p class="film-note">Yellow cutwork silk with a multicoloured meenakari jaal.</p>
+            <p class="film-note" aria-hidden="true">Coloured threads work through the gold weave, bringing small flashes of colour to the silk.</p>
+            <p class="film-note" aria-hidden="true">See how the border frames the drape as it crosses the shoulder.</p>
+            <p class="film-note" aria-hidden="true">Woven in Banaras from Katan silk. The saree measures 5.40 m and comes with a blouse piece of about 1 m.</p>
+          </div>
+          <p class="saree-price">₹1</p>
+          <a href="#/products/yellow-pure-katan-silk-banarasi-cutwork-meenakari-jaal-saree">View Saree</a>
+        </div>
+      </article>
+      <article class="saree-preview" id="saree-panel-1" data-world="kanjivaram" role="tabpanel" aria-labelledby="saree-tab-1" hidden>
+        <div class="film-stage">
+          <div class="film-viewport">
+            <div class="film-card" data-frame="0">
+              <img src="/media/saree-edit/8953504104705-1.webp?retouch=1" alt="Offwhite Pure Silk Kanjivaram Saree With Red Korvai Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card is-detail" data-frame="1" aria-hidden="true">
+              <img src="/media/saree-edit/8953504104705-2.webp?retouch=1" alt="Close crop of Offwhite Pure Silk Kanjivaram Saree With Red Korvai Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="2" aria-hidden="true">
+              <img src="/media/saree-edit/8953504104705-2.webp?retouch=1" alt="Alternate view of Offwhite Pure Silk Kanjivaram Saree With Red Korvai Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="3" aria-hidden="true">
+              <img src="/media/saree-edit/8953504104705-1.webp?retouch=1" alt="Offwhite Pure Silk Kanjivaram Saree With Red Korvai Border" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="film-controls" role="group" aria-label="Saree photo views">
+          <button type="button" data-chapter="0" aria-pressed="true">Full drape</button>
+          <button type="button" data-chapter="1" aria-pressed="false">Weave detail</button>
+          <button type="button" data-chapter="2" aria-pressed="false">Alternate view</button>
+          <button type="button" data-chapter="3" aria-pressed="false">Saree details</button>
+          </div>
+        </div>
+        <div class="saree-caption">
+          <p class="saree-weave">Kanjivaram</p>
+          <h3>Ivory Korvai</h3>
+          <div class="film-notes">
+            <p class="film-note">Off-white silk framed by a contrasting red korvai border.</p>
+            <p class="film-note" aria-hidden="true">The Korvai join brings the pale silk body and the deep red border together.</p>
+            <p class="film-note" aria-hidden="true">From the side, the broad red border follows the pleats and the edge of the pallu.</p>
+            <p class="film-note" aria-hidden="true">Woven in Kanchipuram from pure silk. Includes a blouse piece of approximately 70 cm.</p>
+          </div>
+          <p class="saree-price">₹41,995</p>
+          <a href="#/products/offwhite-pure-silk-kanjivaram-saree-with-red-korvai-border">View Saree</a>
+        </div>
+      </article>
+      <article class="saree-preview" id="saree-panel-2" data-world="chanderi" role="tabpanel" aria-labelledby="saree-tab-2" hidden>
+        <div class="film-stage">
+          <div class="film-viewport">
+            <div class="film-card" data-frame="0">
+              <img src="/media/saree-edit/8608164512001-2.webp?retouch=1" alt="Purple Pure Chanderi Silk Saree With Handwoven Sanjab Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card is-detail" data-frame="1" aria-hidden="true">
+              <img src="/media/saree-edit/8608164512001-1.webp?retouch=1" alt="Close crop of Purple Pure Chanderi Silk Saree With Handwoven Sanjab Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="2" aria-hidden="true">
+              <img src="/media/saree-edit/8608164512001-1.webp?retouch=1" alt="Alternate view of Purple Pure Chanderi Silk Saree With Handwoven Sanjab Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="3" aria-hidden="true">
+              <img src="/media/saree-edit/8608164512001-2.webp?retouch=1" alt="Purple Pure Chanderi Silk Saree With Handwoven Sanjab Border" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="film-controls" role="group" aria-label="Saree photo views">
+          <button type="button" data-chapter="0" aria-pressed="true">Full drape</button>
+          <button type="button" data-chapter="1" aria-pressed="false">Weave detail</button>
+          <button type="button" data-chapter="2" aria-pressed="false">Alternate view</button>
+          <button type="button" data-chapter="3" aria-pressed="false">Saree details</button>
+          </div>
+        </div>
+        <div class="saree-caption">
+          <p class="saree-weave">Chanderi</p>
+          <h3>Purple Chanderi</h3>
+          <div class="film-notes">
+            <p class="film-note">Deep purple Chanderi silk with a contrasting Sanjab border.</p>
+            <p class="film-note" aria-hidden="true">Look along the outer edge to see the fine hand embroidery on the Sanjab border.</p>
+            <p class="film-note" aria-hidden="true">The closer portrait shows how the embroidered edge sits across the shoulder.</p>
+            <p class="film-note" aria-hidden="true">The Chanderi silk saree measures 5.5 m. View the product page for fabric and care details.</p>
+          </div>
+          <p class="saree-price">₹28,995</p>
+          <a href="#/products/purple-pure-chiniya-silk-saree-with-hand-embroidered-sanjab-border">View Saree</a>
+        </div>
+      </article>
+      <article class="saree-preview" id="saree-panel-3" data-world="organza" role="tabpanel" aria-labelledby="saree-tab-3" hidden>
+        <div class="film-stage">
+          <div class="film-viewport">
+            <div class="film-card" data-frame="0">
+              <img src="/media/saree-edit/9347276505345-2.webp?retouch=1" alt="Tilottama - Magenta Pure Silk Organza Saree with Vintage Meenakari Banarasi Zari Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card is-detail" data-frame="1" aria-hidden="true">
+              <img src="/media/saree-edit/9347276505345-1.webp?retouch=1" alt="Close crop of Tilottama - Magenta Pure Silk Organza Saree with Vintage Meenakari Banarasi Zari Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="2" aria-hidden="true">
+              <img src="/media/saree-edit/9347276505345-1.webp?retouch=1" alt="Alternate view of Tilottama - Magenta Pure Silk Organza Saree with Vintage Meenakari Banarasi Zari Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="3" aria-hidden="true">
+              <img src="/media/saree-edit/9347276505345-2.webp?retouch=1" alt="Tilottama - Magenta Pure Silk Organza Saree with Vintage Meenakari Banarasi Zari Border" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="film-controls" role="group" aria-label="Saree photo views">
+          <button type="button" data-chapter="0" aria-pressed="true">Full drape</button>
+          <button type="button" data-chapter="1" aria-pressed="false">Weave detail</button>
+          <button type="button" data-chapter="2" aria-pressed="false">Alternate view</button>
+          <button type="button" data-chapter="3" aria-pressed="false">Saree details</button>
+          </div>
+        </div>
+        <div class="saree-caption">
+          <p class="saree-weave">Organza</p>
+          <h3>Magenta Organza</h3>
+          <div class="film-notes">
+            <p class="film-note">Sheer magenta silk edged with a vintage Banarasi zari border.</p>
+            <p class="film-note" aria-hidden="true">Pink and orange meenakari accents pick out the floral and leaf motifs in the zari.</p>
+            <p class="film-note" aria-hidden="true">The front portrait shows the contrast between the plain organza body and the ornate edge.</p>
+            <p class="film-note" aria-hidden="true">Pure silk organza, 5.50 m long. Style this saree with a blouse of your choice.</p>
+          </div>
+          <p class="saree-price">₹28,995</p>
+          <a href="#/products/products-tilottama-magenta-organza-vintage-meenakari-banarasi-saree">View Saree</a>
+        </div>
+      </article>
+      <article class="saree-preview" id="saree-panel-4" data-world="tissue" role="tabpanel" aria-labelledby="saree-tab-4" hidden>
+        <div class="film-stage">
+          <div class="film-viewport">
+            <div class="film-card" data-frame="0">
+              <img src="/media/saree-edit/9725391831297-1.webp" alt="Ice Blue Pure Tissue Silk Banarasi Ginni Booti Saree With Gold Zari Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card is-detail" data-frame="1" aria-hidden="true">
+              <img src="/media/saree-edit/9725391831297-2.webp" alt="Close crop of Ice Blue Pure Tissue Silk Banarasi Ginni Booti Saree With Gold Zari Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="2" aria-hidden="true">
+              <img src="/media/saree-edit/9725391831297-2.webp" alt="Alternate view of Ice Blue Pure Tissue Silk Banarasi Ginni Booti Saree With Gold Zari Border" loading="lazy" decoding="async">
+            </div>
+            <div class="film-card" data-frame="3" aria-hidden="true">
+              <img src="/media/saree-edit/9725391831297-1.webp" alt="Ice Blue Pure Tissue Silk Banarasi Ginni Booti Saree With Gold Zari Border" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="film-controls" role="group" aria-label="Saree photo views">
+          <button type="button" data-chapter="0" aria-pressed="true">Full drape</button>
+          <button type="button" data-chapter="1" aria-pressed="false">Weave detail</button>
+          <button type="button" data-chapter="2" aria-pressed="false">Alternate view</button>
+          <button type="button" data-chapter="3" aria-pressed="false">Saree details</button>
+          </div>
+        </div>
+        <div class="saree-caption">
+          <p class="saree-weave">Tissue</p>
+          <h3>Ice Blue Tissue</h3>
+          <div class="film-notes">
+            <p class="film-note">Ice-blue Banarasi silk with ginni bootis and a gold zari border.</p>
+            <p class="film-note" aria-hidden="true">A close look shows the small woven ginni motifs and the gold zari along the border.</p>
+            <p class="film-note" aria-hidden="true">The second drape shows how the pale tissue silk changes with the folds and light.</p>
+            <p class="film-note" aria-hidden="true">Woven in Banaras using the Kadhwa technique. Includes a blouse piece of about 1 m.</p>
+          </div>
+          <p class="saree-price">₹51,995</p>
+          <a href="#/products/ice-blue-pure-tissue-silk-banarasi-ginni-booti-saree-with-gold-zari-border">View Saree</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="atelier-collections" aria-labelledby="atelier-collections-title">
+  <div class="atelier-collections-head">
+    <div>
+      <h2 id="atelier-collections-title">Shop by Collection</h2>
+    </div>
+    <div class="atelier-collections-actions">
+      <a class="atelier-text-link" href="#/collections">All collections</a>
+      <div class="atelier-rail-buttons">
+        <button type="button" data-rail-step="-1" aria-label="Previous collections" aria-controls="atelier-rail" disabled>‹</button>
+        <button type="button" data-rail-step="1" aria-label="Next collections" aria-controls="atelier-rail">›</button>
+      </div>
+    </div>
+  </div>
+  <ul class="atelier-rail" id="atelier-rail">
+      <li><a href="#/collections/all-sarees-view-our-collection-of-finest-handloom-sarees-from-india" aria-label="Sarees"><img src="/media/e7dffc353027b9c9da.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="#/collections/silk-route-apparels-in-fine-silk" aria-label="Suits"><img src="/media/a1980798a331b19e4e.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="#/collections/stitched-lehenga" aria-label="Lehengas"><img src="/media/196161de759277b04b.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="#/collections/handcrafted-dupattas-elegance-in-every-thread" aria-label="Dupattas"><img src="/media/86ca9c87dcc719763e.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="#/collections/blouses" aria-label="Blouses"><img src="/media/4ff101c24c5c09aa57.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></a></li>
+      <li><a href="#/collections/pashmina-shawls" aria-label="Pashminas"><img src="/media/92b7deb492c822a780.jpg" alt="" width="640" height="640" loading="lazy" decoding="async"></a></li>
+  </ul>
+</section>
+<section class="shop-section homepage-products"><h2>Celebrity Closet</h2><div class="products"><article class="item-card"><a href="#/products/antara-ivory-off-white-handloom-organza-saree-with-cutdana-hand-embroidery"><div class="item-image"><img class="primary" src="/media/e25a11f294289894a2.jpg" alt="Krystle D&#x27;Souza - Ivory Off-White Handloom Organza Saree With Cutdana Hand Embroidery" loading="lazy"></div><h3>Krystle D&#x27;Souza - Ivory Off-White Handloom Organza Saree With Cutdana Hand Embroidery</h3></a><p class="price">₹ 29,995</p></article><article class="item-card"><a href="#/products/aqua-blue-hand-embroidered-organza-saree-with-zardozi-borders"><div class="item-image"><img class="primary" src="/media/2a313d228a46baabb5.jpg" alt="Aqua Blue Hand Embroidered Organza Saree with Zardozi Borders" loading="lazy"></div><h3>Aqua Blue Hand Embroidered Organza Saree with Zardozi Borders</h3></a><p class="price">₹ 47,995</p></article><article class="item-card"><a href="#/products/nayaab-handloom-rust-orange-organza-angrakha-with-cotton-tissue-pants-and-gota-work-dupatta"><div class="item-image"><img class="primary" src="/media/c07560adf2f568b598.jpg" alt="Saina Nehwal In Handloom Rust Orange Angrakha Set" loading="lazy"></div><h3>Saina Nehwal In Handloom Rust Orange Angrakha Set</h3></a><p class="price">From ₹64,995</p></article><article class="item-card"><a href="#/products/mastani-handloom-gold-tissue-blouse-with-skirt-and-tissue-dupatta"><div class="item-image"><img class="primary" src="/media/a3fe4ee1a96ebc3c52.jpg" alt="Sai Tamhankar In Mastani Handloom Gold Tissue Blouse With Skirt And Tissue Dupatta" loading="lazy"></div><h3>Sai Tamhankar In Mastani Handloom Gold Tissue Blouse With Skirt And Tissue Dupatta</h3></a><p class="price">From ₹34,995</p></article></div><a class="button view-all" href="#/collections/celebrity-closet">View all</a></section><section class="shop-section homepage-products jewellery-arrivals"><h2>New Arrivals</h2><div class="products"><article class="item-card"><a href="#/products/arunika-pink-ruby-beaded-moissanite-choker-set"><div class="item-image"><img class="primary" src="/media/e64f35eb5eccd1a913.jpg" alt="Arunika Pink Ruby Beaded Moissanite Choker Set" loading="lazy"><img class="alternate" src="/media/1d1df9aee22addd5bd.jpg" alt="" loading="lazy"></div><h3>Arunika Pink Ruby Beaded Moissanite Choker Set</h3></a><p class="price">₹ 94,995</p><button class="item-button add-to-cart" type="button" data-quick-add="9822651482369" aria-label="Add Arunika Pink Ruby Beaded Moissanite Choker Set to cart">Add to cart</button></article><article class="item-card"><a href="#/products/surkhbahaar-maroon-beaded-kundan-and-pearl-necklace-set"><div class="item-image"><img class="primary" src="/media/00eeaf0f53629268a4.jpg" alt="Surkhbahaar Maroon Beaded Kundan and Pearl Necklace Set" loading="lazy"><img class="alternate" src="/media/5d9d86e3abb3ef6601.jpg" alt="" loading="lazy"></div><h3>Surkhbahaar Maroon Beaded Kundan and Pearl Necklace Set</h3></a><p class="price">₹ 51,995</p><button class="item-button add-to-cart" type="button" data-quick-add="9822651384065" aria-label="Add Surkhbahaar Maroon Beaded Kundan and Pearl Necklace Set to cart">Add to cart</button></article><article class="item-card"><a href="#/products/raasika-jade-and-pearl-beaded-moissanite-necklace-set"><div class="item-image"><img class="primary" src="/media/b17cb89de8311330f3.jpg" alt="Raasika Jade and Pearl Beaded Moissanite Necklace Set" loading="lazy"><img class="alternate" src="/media/df2345f4eedfba3d23.jpg" alt="" loading="lazy"></div><h3>Raasika Jade and Pearl Beaded Moissanite Necklace Set</h3></a><p class="price">₹ 92,995</p><button class="item-button add-to-cart" type="button" data-quick-add="9822651318529" aria-label="Add Raasika Jade and Pearl Beaded Moissanite Necklace Set to cart">Add to cart</button></article><article class="item-card"><a href="#/products/mayurvan-jade-beaded-moissanite-necklace-set"><div class="item-image"><img class="primary" src="/media/19e9f56eff28b526f3.jpg" alt="Mayurvan Jade Beaded Moissanite Necklace Set" loading="lazy"><img class="alternate" src="/media/738f1fe35e7d9dd20b.jpg" alt="" loading="lazy"></div><h3>Mayurvan Jade Beaded Moissanite Necklace Set</h3></a><p class="price">₹ 82,995</p><button class="item-button add-to-cart" type="button" data-quick-add="9822651089153" aria-label="Add Mayurvan Jade Beaded Moissanite Necklace Set to cart">Add to cart</button></article></div><a class="button view-all" href="#/collections/statement-jewellery" aria-label="View all jewellery">View all</a></section>
+<div class="campaign-stack" id="campaign-lookbook"><a class="campaign campaign--full" href="#/collections/statement-jewellery" aria-label="Statement Jewellery"><picture><source media="(max-width: 699px)" srcset="/media/e1b56281485feaf0f1.jpg" width="750" height="1100"><img src="/media/ff1207847a8b198544.jpg" width="1920" height="800" alt="Statement Jewellery" loading="lazy"></picture></a><a class="campaign campaign--full" href="#/collections/hand-crafted-potli" aria-label="Handcrafted Potlis"><picture><source media="(max-width: 699px)" srcset="/media/b0b49245d9d81d8c7e.jpg" width="750" height="1100"><img src="/media/95c4547bee5c488f1b.jpg" width="1920" height="800" alt="Handcrafted Potlis" loading="lazy"></picture></a><a class="campaign campaign--full" href="#/collections/handcrafted-chanderi-ensembles" aria-label="Celebrate Every Shade of You"><picture><source media="(max-width: 699px)" srcset="/media/820ca0a98f1f627c8c.jpg" width="750" height="1100"><img src="/media/a326d9bb11cf04fba3.jpg" width="1920" height="800" alt="Celebrate Every Shade of You, the festive suit edit" loading="lazy"></picture></a></div>
+<section class="shop-section marquee-section"><h2>Testimonials</h2><p class="section-caption">From the original campaign archive</p><div class="ribbon" id="testimonials-ribbon" tabindex="0" role="region" aria-label="Testimonials"><div class="ribbon-track"><div class="ribbon-run"><img class="" src="/media/f314b37d74ea090667.jpg" width="400" height="400" alt="Archive customer review" loading="lazy"><img class="" src="/media/3e6eab26d76eb16573.png" width="400" height="377" alt="Archive customer review" loading="lazy"><img class="" src="/media/f026ce71920c80154c.png" width="400" height="357" alt="Archive customer review" loading="lazy"><img class="" src="/media/292d55a19b3f3a6a58.png" width="400" height="305" alt="Archive customer review" loading="lazy"><img class="" src="/media/4c7c898d404e32d061.png" width="400" height="380" alt="Archive customer review" loading="lazy"><img class="" src="/media/782467a0fb83bfd8c5.jpg" width="400" height="400" alt="Archive customer review" loading="lazy"><img class="" src="/media/32cd9c282fcd3b1da1.jpg" width="400" height="400" alt="Archive customer review" loading="lazy"><img class="" src="/media/0f45f43d63c79791be.jpg" width="400" height="400" alt="Archive customer review" loading="lazy"><img class="" src="/media/937df4db233b3848f6.jpg" width="400" height="400" alt="Archive customer review" loading="lazy"><img class="" src="/media/376590f52428f2066f.jpg" width="400" height="400" alt="Archive customer review" loading="lazy"></div></div></div><button class="ribbon-toggle" type="button" aria-controls="testimonials-ribbon" aria-label="Pause testimonials" hidden>Pause</button></section>
+<section class="shop-section "><h2>Spotlight</h2><div class="gallery spotlight"><a href="#/collections/aarambh-new-beginnings-handcrafted-ensembles" aria-label="Aarambh"><img class="" src="/media/dab27fb4c30dd9b9de.jpg" alt="Aarambh" loading="lazy"></a><a href="#/collections/makhmal" aria-label="Makhmal"><img class="" src="/media/1116142c2f143fe778.jpg" alt="Makhmal" loading="lazy"></a><a href="#/collections/mastani-celebrating-eternal-grace-individuality-and-the-free-spirit" aria-label="Mastani"><img class="" src="/media/21dd1b51b49c8207d8.jpg" alt="Mastani" loading="lazy"></a></div></section>
+<section class="shop-section marquee-section"><h2>In the Press</h2><p class="section-caption">Coverage from the original campaign archive</p><div class="ribbon press" id="press-ribbon" tabindex="0" role="region" aria-label="In the Press"><div class="ribbon-track"><div class="ribbon-run"><img class="" src="/media/23d6c4596dae9f799a.png" width="180" height="100" alt="Featured publication logo" loading="lazy"><img class="" src="/media/54ea94cfceb43d8d3b.png" width="124" height="44" alt="Featured publication logo" loading="lazy"><img class="" src="/media/1c3bd3ea0710cd2616.png" width="162" height="44" alt="Featured publication logo" loading="lazy"><img class="" src="/media/f7fc9c46df4fbafe38.jpg" width="128" height="120" alt="Featured publication logo" loading="lazy"><img class="" src="/media/7e5f4113e6c4267cfe.png" width="194" height="40" alt="Featured publication logo" loading="lazy"><img class="" src="/media/2d5fb914d1a53b1c9e.png" width="160" height="80" alt="Featured publication logo" loading="lazy"><img class="" src="/media/71ba2b55d2158fd40f.png" width="136" height="68" alt="Featured publication logo" loading="lazy"><img class="" src="/media/b13b91068d552ecbdf.png" width="200" height="100" alt="Featured publication logo" loading="lazy"><img class="" src="/media/27004e34b08839521a.png" width="160" height="80" alt="Featured publication logo" loading="lazy"><img class="" src="/media/d49495d47f59c7d3e3.png" width="200" height="100" alt="Featured publication logo" loading="lazy"><img class="" src="/media/cb7e1d4fc9f9f7902a.png" width="160" height="80" alt="Featured publication logo" loading="lazy"></div></div></div><button class="ribbon-toggle" type="button" aria-controls="press-ribbon" aria-label="Pause in the press" hidden>Pause</button></section>
+<section class="shop-section "><h2>From Our Blog</h2><div class="journal"><article><a href="#/journal/how-to-spot-pure-silk-vs-synthetic-art-silk-suits"><img src="/media/291b384a233910a335.jpg" loading="lazy" alt=""><h3>How to spot pure silk vs. synthetic silk suits</h3></a><a href="#/journal/how-to-spot-pure-silk-vs-synthetic-art-silk-suits">Read more</a></article><article><a href="#/journal/stitched-vs-unstitched-silk-suits"><img src="/media/8b90f676d562eb29e2.jpg" loading="lazy" alt=""><h3>Stitched vs. unstitched silk suits</h3></a><a href="#/journal/stitched-vs-unstitched-silk-suits">Read more</a></article><article><a href="#/journal/types-of-hand-embroidery-on-dupattas"><img src="/media/c1c2c33e66744ee42b.jpg" loading="lazy" alt=""><h3>Types of hand embroidery on dupattas</h3></a><a href="#/journal/types-of-hand-embroidery-on-dupattas">Read more</a></article></div><a href="#/journal" class="button view-all">View all</a></section>
+<section class="studio"><img src="/media/d83b2695e3e2608827.png" alt="Original showroom campaign photograph" loading="lazy"><div><h2>The Handloom Experience</h2><p>See the colours, textures, and drape behind the collection.</p><a href="#/collections" class="button">Explore collections</a></div></section>
+</div><div id="route" hidden></div></main>
+<footer class="footer">
+ <section><h2>Our Journey</h2><p>Sunshine Sarees celebrates Indian weaving traditions through sarees, silk ensembles, and artisanal jewellery.</p></section>
+ <section><h2>Shop</h2><a href="#/collections/all-sarees-view-our-collection-of-finest-handloom-sarees-from-india">Sarees</a><a href="#/collections/handcrafted-dupattas-elegance-in-every-thread">Dupattas</a><a href="#/collections/stitched-lehenga">Lehengas</a><a href="#/collections/statement-jewellery">Jewellery</a><a href="#/collections">All collections</a></section>
+ <section><h2>Brand</h2><a href="#/about">About Sunshine Sarees</a><a href="#/journal">Journal</a><a href="#/help">Client care</a></section>
+ <section><h2>Policies</h2><a href="#/help">Shipping &amp; Returns</a><a href="#/privacy">Privacy</a></section>
+ <section><h2>Exclusive Benefits</h2><p>Save your interest in Sunshine Sarees updates on this device.</p><form id="newsletter"><label for="email" class="sr">Email address</label><input id="email" type="email" placeholder="Email address" required><button type="submit" aria-label="Save email">→</button></form></section>
+ <p class="copyright">© 2026 Sunshine Sarees</p>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title"><div class="panel-title"><h2 id="panel-title"></h2><button id="close-panel" type="button" aria-label="Close dialog">×</button></div><div id="panel-body"></div></dialog>
+<dialog id="zoom"><button id="close-zoom" type="button" aria-label="Close image">×</button><img alt=""></dialog>
+<p id="notice" role="status"></p>
+</body></html>
