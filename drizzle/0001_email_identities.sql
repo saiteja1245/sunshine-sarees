@@ -1,0 +1,4 @@
+CREATE TABLE email_identities (
+  email TEXT PRIMARY KEY COLLATE NOCASE,
+  user_id TEXT NOT NULL UNIQUE
+);
