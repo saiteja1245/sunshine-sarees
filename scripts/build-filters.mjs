@@ -1,7 +1,7 @@
 // Derive filter families without changing product names, prices, availability or descriptions.
 import {readFile, writeFile} from 'node:fs/promises';
 
-const folder = new URL('../dist/client/data/',import.meta.url);
+const folder = new URL('../frontend/data/',import.meta.url);
 const read = async path => JSON.parse(await readFile(new URL(path,folder),'utf8'));
 const products = await read('products.json');
 const buckets = new Map();
