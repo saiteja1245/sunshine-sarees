@@ -1,0 +1,66 @@
+.return-request,.return-status {
+  --plum:#472539;
+  min-width:0;
+  border:1px solid #e4d9dc;
+  border-radius:5px;
+  margin:14px 0;
+  padding:0 clamp(10px,3.5vw,16px);
+  color:var(--plum);
+  font-size:1rem;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+.return-request summary,.return-status summary { padding:12px 0; font-weight:500 }
+.return-request form,.return-upload,.return-request fieldset,.return-request label { display:grid; min-width:0; gap:6px }
+.return-request form { gap:16px; padding:4px 0 16px }
+.return-request fieldset { border:0; padding:0; margin:0 }
+.return-request legend,.return-request label { font-weight:500 }
+.return-request legend { padding:0; margin-bottom:6px }
+.return-line { display:flex; align-items:center; gap:6px; justify-content:space-between; border-bottom:1px solid var(--line); padding:4px 0 8px }
+.return-line label,.return-options label { display:flex; align-items:center; gap:8px; font-weight:400; cursor:pointer; min-height:44px }
+.return-line label:not(.return-qty) { flex:1 }
+.return-line .return-qty { flex:none; gap:3px; font-size:.875rem }
+.return-request :is(select,textarea) {
+  width:100%; max-width:100%; min-width:0; font:400 1rem/1.4 var(--body); color:var(--ink);
+  border:1px solid #cabfc3; border-radius:4px; background:white; min-height:44px; padding:9px;
+}
+.return-request textarea { resize:vertical }
+.return-request .return-qty select { width:auto; padding:4px }
+.return-request :is([type=checkbox],[type=radio]) { margin:0; flex:none; width:18px; height:18px; accent-color:var(--plum) }
+.return-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.return-options label { justify-content:center; border-radius:4px; border:1px solid #cabfc3; font-size:.95rem; gap:6px }
+.return-options label:has(:checked) { background:#faf6f5; border-color:var(--plum) }
+.return-request small,.return-status small { color:#685862; font-size:.875rem; font-weight:400 }
+.return-upload input { width:100%; min-width:0; font-weight:400; font-size:.875rem }
+.return-upload input::file-selector-button,.return-refresh {
+  background:#fff; padding:10px 14px; min-height:44px; color:#472539; border:1px solid #cabfc3;
+  border-radius:4px; cursor:pointer; margin-right:6px; font:500 .9rem var(--body)
+}
+.return-previews { display:flex; flex-wrap:wrap; gap:10px }
+.return-previews:empty { display:none }
+.return-previews button { padding:0; font-size:.875rem; text-decoration:underline; text-underline-offset:3px }
+.return-previews img { display:block; width:64px; height:68px; object-fit:cover; border-radius:3px; margin-bottom:4px }
+.return-request .button { background:var(--plum); color:white; border:0; width:100%; min-width:0; min-height:46px; border-radius:4px }
+.return-request .button:hover { background:#32182a }
+.return-request .return-live { margin:0; color:#9a3030 }
+.return-live:empty { display:none }
+.return-status { padding-block:14px; background:#faf7f6 }
+.return-status .return-heading { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 12px }
+.return-status p { margin:6px 0; line-height:1.5 }
+.return-status .return-state { color:#235341; font-weight:500 }
+.return-status .return-state[data-declined] { color:#923046 }
+.return-status .return-note { background:white; padding:10px; white-space:pre-line; border-left:2px solid #b99376 }
+.return-status .return-note strong { display:block; font-size:.875rem; margin-bottom:4px }
+.return-status details { margin-top:10px; border-top:1px solid #e4d9dc }
+.return-status ul { padding-left:18px; margin:0 }
+.return-status .return-refresh { margin-top:8px }
+.return-refresh:hover { background:#f2e9ea }
+.return-status .return-live { color:#38544f; font-size:.9rem; margin:8px 0 }
+.return-status .return-live:not(:empty) { display:block }
+:is(.return-request,.return-status) :focus-visible { outline:2px solid #744c60; outline-offset:2px }
+@media(max-width:350px) {
+  .return-options { grid-template-columns:1fr }
+  .return-line { align-items:flex-start; flex-direction:column }
+  .return-line small,.return-line .return-qty { margin-left:26px }
+}
