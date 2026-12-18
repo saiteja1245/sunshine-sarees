@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-const source=readFileSync('dist/client/portrait.js','utf8');
+const source=readFileSync('frontend/portrait.js','utf8');
 const saveCode=source.slice(source.indexOf('function bindSave(sheet)'),source.indexOf('function mount('));
 const result={id:'123',url:'blob:local-look',blob:new Blob([new Uint8Array([255,216,255,32,255,217])],{type:'image/jpeg'})};
 function setup(navigator){

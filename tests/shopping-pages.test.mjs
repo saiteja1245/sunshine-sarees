@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const client=file=>readFileSync('dist/client/'+file,'utf8');
+const client=file=>readFileSync('frontend/'+file,'utf8');
 const store=client('store.js');
 test('checkout alone offers a coupon input, inline error and no automatic first-use discount',()=>{
   for(const file of ['store.js','shopping.js','index.html','saree-edit.js','smart-search.js']){
@@ -49,7 +49,7 @@ test('photo edges step in opposite directions and centre and single-image clicks
 });
 function checkoutFixture(subtotal) {
   const account=client('account.js');
-  const shop=readFileSync('worker/shopping.js','utf8');
+  const shop=readFileSync('backend/shopping.js','utf8');
   const elements={},listeners={},requests=[];
   const $=s=>elements[s]??={};
   $('#coupon').setAttribute=(k,v)=>$('#coupon')[k]=v;

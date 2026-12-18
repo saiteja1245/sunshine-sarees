@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createReceipt} from '../dist/client/order-receipt.js';
-const source=['index','shopping','studio','notifications','order-email'].map(name=>readFileSync('worker/'+name+'.js','utf8')).join('\n');
+import {createReceipt} from '../frontend/order-receipt.js';
+const source=['index','shopping','studio','notifications','order-email'].map(name=>readFileSync('backend/'+name+'.js','utf8')).join('\n');
 // Substitute a synthetic verified owner mailbox for the store's digest during tests.
 const testDigest=createHash('sha256').update('owner@example.invalid').digest('hex');
 const code=source.replace(/const managerDigest='[a-f0-9]{64}'/,"const managerDigest='"+testDigest+"'");
@@ -13,14 +13,14 @@ const yellow='9725392027905',blue='9725391831297',emerald='9602716827905';
 const shop='/api/shop/',base='https://sunshinesarees.in';
 function setup(){
   const db=new DatabaseSync(':memory:');
-  for(const file of readdirSync('drizzle').filter(k=>k.endsWith('.sql')).sort()) db.exec(readFileSync('drizzle/'+file,'utf8'));
+  for(const file of readdirSync('database').filter(k=>k.endsWith('.sql')).sort()) db.exec(readFileSync('database/'+file,'utf8'));
   const objects=new Map(),work=[];
   const env={CHECKOUT_MODE:'live',CHECKOUT_STOCK_MODE:'catalog',SHIPPING_FEE_PAISE:'5000',
     COD_ENABLED:'true',COD_MAX_PAISE:'unlimited',ORDER_CONFIRMATION_MODE:'account',DELIVERY_PIN_CODES:'*',
     MSG91_AUTH_KEY:'mock',MSG91_WIDGET_ID:'mock',OTP_RATE_LIMIT_SECRET:'mock',RAZORPAY_KEY_ID:'rzp_live_mock',
     RAZORPAY_KEY_SECRET:'mock',RAZORPAY_WEBHOOK_SECRET:'mock',
     GOOGLE_CLIENT_ID:'test.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'mock',
-    ASSETS:{fetch:async req=>new Response(readFileSync('dist/client'+new URL(req.url).pathname))},
+    ASSETS:{fetch:async req=>new Response(readFileSync('frontend'+new URL(req.url).pathname))},
     REVIEW_MEDIA:{async put(key,v){objects.set(key,await new Response(v).arrayBuffer());},
       async get(k){const data=objects.get(k);return data?{body:data,size:data.byteLength}:null;},async delete(k){objects.delete(k);}},
     DB:{prepare(sql){const stmt=db.prepare(sql);return {bind(...args){return {

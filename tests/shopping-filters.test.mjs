@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {matchesFilters, optionCounts} from '../dist/client/shopping-filters.js';
-const read = path => JSON.parse(readFileSync(new URL('../dist/client/data/'+path,import.meta.url)));
+import {matchesFilters, optionCounts} from '../frontend/shopping-filters.js';
+const read = path => JSON.parse(readFileSync(new URL('../frontend/data/'+path,import.meta.url)));
 const products=read('products.json'), index=read('shopping-filters.json');
 const ids=read('collections/all-sarees-view-our-collection-of-finest-handloom-sarees-from-india.json');
 const collection=ids.map(id=>[id,products[id]]);

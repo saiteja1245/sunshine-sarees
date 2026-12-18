@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const client = file => readFileSync(new URL('../dist/client/'+file,import.meta.url),'utf8');
+const client = file => readFileSync(new URL('../frontend/'+file,import.meta.url),'utf8');
 const store = client('store.js');
 const html = client('index.html');
 const selectionCode = store.slice(store.indexOf('const editCollections ='),store.indexOf('const featuredCollections ='));

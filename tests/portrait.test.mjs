@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import vm from 'node:vm';
-const root='dist/client/';
+const root='frontend/';
 const read=name=>readFileSync(root+name,'utf8');
 const all=JSON.parse(read('data/products.json'));
 const entries=Object.entries(all).filter(([,product])=>product[6]==='Saree');
 const store=read('store.js'),studio=read('studio.js'),portrait=read('portrait.js');
 const window={addEventListener(){}};
-const {garmentViews,studioPrompt}=vm.runInNewContext(readFileSync('worker/try-on.js','utf8')+'\n({garmentViews,studioPrompt})');
+const {garmentViews,studioPrompt}=vm.runInNewContext(readFileSync('backend/try-on.js','utf8')+'\n({garmentViews,studioPrompt})');
 test('sarees including sold-out listings have a gallery, a try-on and an inline comparison control',()=>{
   const productImages=vm.runInNewContext(store.slice(store.indexOf('function isCatalogPhoto'),store.indexOf('const canOrderVariant'))+'\nproductImages');
   const ctx={document:{addEventListener(){}},safe:String,window,localStorage:{getItem(){return null;}}};
@@ -63,7 +63,7 @@ test('home page places the studio immediately after New Arrivals and has no Comp
 });
 
 test('no external handoff or upload prompt when personal generation is unavailable',()=>{
-  assert.doesNotMatch(portrait+read('studio.js')+readFileSync('worker/try-on.js','utf8'),/chatgpt|photo sheet|sun-manual/i);
+  assert.doesNotMatch(portrait+read('studio.js')+readFileSync('backend/try-on.js','utf8'),/chatgpt|photo sheet|sun-manual/i);
   assert.ok(portrait.includes("find('.sun-personal').hidden=!state?.ready"));
   assert.ok(portrait.includes('class="sun-personal" hidden'));
 });

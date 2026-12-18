@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
-const source=['index','shopping','notifications'].map(name=>readFileSync('worker/'+name+'.js','utf8')).join('\n')+'\nexport {googleCustomer}';
+const source=['index','shopping','notifications'].map(name=>readFileSync('backend/'+name+'.js','utf8')).join('\n')+'\nexport {googleCustomer}';
 const {default:worker,googleCustomer}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const base='https://sunshinesarees.in';
 
 function setup(){
   const db=new DatabaseSync(':memory:');
-  for (const file of readdirSync('drizzle').filter(k=>k.endsWith('.sql')).sort()) db.exec(readFileSync('drizzle/'+file,'utf8'));
+  for (const file of readdirSync('database').filter(k=>k.endsWith('.sql')).sort()) db.exec(readFileSync('database/'+file,'utf8'));
   const env={GOOGLE_CLIENT_ID:'test.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'mock',
     DB:{prepare(sql){const stmt=db.prepare(sql);return {bind(...args){return {
       first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})
@@ -210,7 +210,7 @@ test('Orders and Saved addresses retrieve verified records in one session with s
     persist(){},read:(_,v)=>v,notify(){},$:()=>element,$$:()=>[],Shopping:{stockNotice(){},track(){return '';}},
     FormData:class {constructor(form){return Object.entries(form.values);}},
     fetch:(path,opts)=>call(cookie,path.slice(4),opts.method,opts.body?JSON.parse(opts.body):undefined)};
-  vm.runInNewContext(readFileSync('dist/client/account.js','utf8'),context);
+  vm.runInNewContext(readFileSync('frontend/account.js','utf8'),context);
   const click=dataset=>handlers.click({target:{closest:()=>({dataset})}});
   const submit=form=>handlers.submit({target:form,preventDefault(){}});
   const noExtraPage=()=>assert.doesNotMatch(panelBody.innerHTML,/data-account-view="history"|Find earlier orders/i);

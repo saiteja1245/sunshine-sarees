@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createProductSearch,quickQueries} from '../dist/client/smart-search.js';
-import p from '../dist/client/data/products.json' with {type:'json'};
-import f from '../dist/client/data/shopping-filters.json' with {type:'json'};
+import {createProductSearch,quickQueries} from '../frontend/smart-search.js';
+import p from '../frontend/data/products.json' with {type:'json'};
+import f from '../frontend/data/shopping-filters.json' with {type:'json'};
 const search=createProductSearch(p,f);
 const ids=text=>search(text).map(([id])=>id).sort();
 test('all example searches work and SKU finds only the ₹50 item',()=>{
