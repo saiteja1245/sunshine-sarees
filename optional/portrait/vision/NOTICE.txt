@@ -1,0 +1,7 @@
+Human 3.3.6, Copyright Vladimir Mandic (MIT)
+https://github.com/vladmandic/human
+TensorFlow.js 4.22.0 including tfjs-backend-wasm, Copyright The TensorFlow Authors (Apache License 2.0)
+https://github.com/tensorflow/tfjs
+BlazeFace and Face Mesh models from MediaPipe, Copyright The MediaPipe Authors (Apache License 2.0)
+https://github.com/google-ai-edge/mediapipe
+TensorFlow.js model conversions by Vladimir Mandic, bundled in @vladmandic/human.
