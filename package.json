@@ -1,0 +1,12 @@
+{
+  "name": "sunshine-sarees",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node development/build/build.mjs",
+    "test": "node development/build/build.mjs && node --test"
+  }
+}

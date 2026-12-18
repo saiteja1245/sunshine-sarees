@@ -17,7 +17,7 @@ function homepage(signedIn,search='',returning=false) {
     document:{documentElement:element,addEventListener:listen},window:{addEventListener:listen},
     $:()=>element, Shopping:{stockNotice(){}, resetNotice(){}},setTimeout,clearTimeout,AbortController,FormData,
     fetch:async()=>Response.json({signedIn,name:signedIn?'Demo customer':'',googleReady:true,otpReady:true})};
-  vm.runInNewContext(readFileSync('dist/client/account.js','utf8'),scope);
+  vm.runInNewContext(readFileSync('frontend/account.js','utf8'),scope);
   return {state,panel,location,handlers,element,scope};
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
@@ -57,7 +57,7 @@ test('browsing as a guest never opens registration, but the account button still
 });
 
 test('the storefront entrance only runs on a regular home visit',()=>{
-  const source=readFileSync('dist/client/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const source=readFileSync('frontend/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
   function entrance(suffix,type='navigate'){
     const classes=new Set();
     const location=new URL('https://example.invalid/'+suffix);
@@ -196,7 +196,7 @@ test('a visible Profile refreshes on focus and polling without losing drafts or 
 
 test('history lists selectable orders, with items, address and actions confined to the selected page',()=>{
   const {scope}=homepage(true);
-  vm.runInNewContext(readFileSync('dist/client/returns.js','utf8'),scope);
+  vm.runInNewContext(readFileSync('frontend/returns.js','utf8'),scope);
   const first={id:'1122abcd-0000-4000-9000-000000000001',status:'cod_confirmed',created_at:'2026-12-16 20:00:00',
     total:405000,subtotal:450000,shipping:5000,discount:50000,coupon:'SUNSHINE10',delivered:1,items:[{title:'Magenta silk',quantity:1,amount:450000,product_id:'A',variant_index:0}],delivery:{name:'Buyer',city:'Test City'}};
   const second={...first,id:'89abcdef-0000-4000-9000-000000000002',status:'paid',delivered:0,

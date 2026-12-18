@@ -16,11 +16,11 @@ class WorkerRequest extends Request {
 }
 function fixture({cdn, provider, clock=Date}={}){
   const db=new DatabaseSync(':memory:');
-  db.exec(read('drizzle/0010_try_on_usage.sql'));
+  db.exec(read('database/0010_try_on_usage.sql'));
   const env={DB:{prepare(sql){const s=db.prepare(sql);return{bind(...p){return{first:()=>s.get(...p),run:()=>({meta:s.run(...p)})}}}}},ASSETS:{
     async fetch(req){
       const file=new URL(req.url).pathname;
-      return new Response(readFileSync('dist/client'+file),{headers:{'content-type':file.endsWith('.webp')?'image/webp':'application/json'}});
+      return new Response(readFileSync('frontend'+file),{headers:{'content-type':file.endsWith('.webp')?'image/webp':'application/json'}});
     }
   }};
   const calls=[];
@@ -36,7 +36,7 @@ function fixture({cdn, provider, clock=Date}={}){
       if(provider)return provider(request);
       return Response.json({data:[{b64_json:Buffer.from(jpg).toString('base64')}]});
     }};
-  const src=['index','studio','try-on'].map(name=>read('worker/'+name+'.js').split('export default {')[0]).join('\n');
+  const src=['index','studio','try-on'].map(name=>read('backend/'+name+'.js').split('export default {')[0]).join('\n');
   const fn=vm.runInNewContext(src+'\nstudioApi',ctx);
   const call=async({product=id,actor=user,key=crypto.randomUUID(),consent='yes',body=jpg,method='POST'}={})=>{
     const path=product?route+'/'+product:route;
@@ -77,7 +77,7 @@ test('one portrait plus real product views go to one edit call. Usage has no ima
   assert.match(form.get('prompt'),/garment only/);
   assert.match(form.get('prompt'),/entire hem/);
   assert.equal(form.get('size'),'1024x1536');assert.match(form.get('prompt'),/Tilottama/);
-  assert.deepEqual(Buffer.from(await files[1].arrayBuffer()),readFileSync('dist/client/media/saree-edit/'+id+'-2.webp'));
+  assert.deepEqual(Buffer.from(await files[1].arrayBuffer()),readFileSync('frontend/media/saree-edit/'+id+'-2.webp'));
   assert.equal((await call({key})).status,429);
   assert.equal((await call()).status,429);
   assert.equal(calls.length,1);
@@ -140,7 +140,7 @@ test('the offwhite Kanjivaram uses all three local WebP files even with generic 
   for(const [index,view] of [1,2,4].entries()){
     const file=photos[index];
     assert.equal(file.type,'image/webp');
-    assert.deepEqual(Buffer.from(await file.arrayBuffer()),readFileSync('dist/client/media/saree-edit/'+product+'-'+view+'.webp'));
+    assert.deepEqual(Buffer.from(await file.arrayBuffer()),readFileSync('frontend/media/saree-edit/'+product+'-'+view+'.webp'));
   }
 });
 test('failed reference loads cost no attempts and permit an immediate retry',async()=>{

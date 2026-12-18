@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-const read=path=>readFileSync('dist/client/'+path,'utf8');
+const read=path=>readFileSync('frontend/'+path,'utf8');
 const fit=vm.runInNewContext(read('studio-fit.js')+'\nStudioFit');
 const all=JSON.parse(read('data/products.json')),attrs=JSON.parse(read('data/shopping-filters.json'));
 const ids=Object.keys(all).filter(id=>all[id][6]==='Saree'&&all[id][4]&&all[id][2]>0);
@@ -28,7 +28,7 @@ test('preorders and made-to-order styles are excluded from the standard event wi
 });
 test('studio films belong to their products, and every look category has available variants',()=>{
   for(const id of ['9347276505345','8953504104705','8608164512001']){
-    assert.ok(ids.includes(id)); assert.ok(readFileSync('dist/client/media/drape/'+id+'.mp4').length>50000);
+    assert.ok(ids.includes(id)); assert.ok(readFileSync('frontend/media/drape/'+id+'.mp4').length>50000);
   }
   for(const category of ['Accessories','Jewellery','Blouses/ Crop Tops']){
     const rows=Object.entries(all).filter(([,p])=>p[6]===category&&p[2]>0&&p[4]&&p[5].length);

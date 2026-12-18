@@ -4,18 +4,18 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync as read,readdirSync,writeFileSync as write} from 'node:fs';
 import {createHash} from 'node:crypto';
 const origin='https://shop.invalid';
-const preview=JSON.parse(read('.openai/hosting.json')).project_id==='appgprj_6b21598d6be08191a62ea635dbf4e2a3';
+const preview=JSON.parse(read('development/hosting/hosting.json')).project_id==='appgprj_6b21598d6be08191a62ea635dbf4e2a3';
 const source=read('dist/server/index.js','utf8');
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const code=source.replace(/const managerDigest='[a-f0-9]{64}'/,"const managerDigest='"+sha('owner@example.invalid')+"'")+'\nexport {catalogLines,shopOffer,dispatchUpdate}';
 const {default:worker,catalogLines,shopOffer,dispatchUpdate}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 function setup(){
  const db=new DatabaseSync(':memory:');
- for(const name of readdirSync('drizzle').filter(n=>n.endsWith('.sql')).sort())db.exec(read('drizzle/'+name,'utf8'));
+ for(const name of readdirSync('database').filter(n=>n.endsWith('.sql')).sort())db.exec(read('database/'+name,'utf8'));
  const env={CHECKOUT_STOCK_MODE:'catalog',DB:{
   prepare(sql){let stmt=db.prepare(sql);return {bind(...args){return {first:()=>stmt.get(...args),run:()=>({meta:stmt.run(...args)}),all:()=>({results:stmt.all(...args)})}}}},
   batch(list){db.exec('BEGIN');try{const results=list.map(x=>x.all());db.exec('COMMIT');return results;}catch(e){db.exec('ROLLBACK');throw e;}}
- },ASSETS:{fetch:r=>new Response(read('dist/client'+new URL(r.url).pathname))}};
+ },ASSETS:{fetch:r=>new Response(read('frontend'+new URL(r.url).pathname))}};
  const call=async(path,method='GET',data=null,status=200,actor='a',from=origin)=>{
  const r=await worker.fetch(new Request(origin+'/api/'+path,{method,headers:{'oai-authenticated-user-id':actor,origin:from,'content-type':'application/json',cookie:'__Host-sunshine_session='+actor.repeat(64)},body:data?JSON.stringify(data):null}),env,{});
  const body=await r.json();
@@ -105,7 +105,7 @@ test('new catalogue image and product flow through into the price quote',async()
  const storage=new Map();
  env.REVIEW_MEDIA={put:(id,bytes,meta)=>storage.set(id,{body:bytes,...meta}),head:id=>storage.has(id),get:id=>storage.get(id)};
  const headers={'oai-authenticated-user-id':'a',origin,cookie:'__Host-sunshine_session='+'a'.repeat(64)};
- const r=await worker.fetch(new Request(origin+'/api/admin/photo',{method:'PUT',headers,body:read('dist/client/media/saree-edit/9725392027905-1.webp')}),env,{});
+ const r=await worker.fetch(new Request(origin+'/api/admin/photo',{method:'PUT',headers,body:read('frontend/media/saree-edit/9725392027905-1.webp')}),env,{});
  assert.equal(r.status,200);
  const {photo}=await r.json();
  const image=await worker.fetch(new Request(origin+photo,{headers}),env,{});
@@ -133,8 +133,8 @@ test('try-on requires a verified store session, consent and same-origin requests
  await call(path,'POST',{},403,'a','https://other.invalid');
  await call(path,'POST',{},400);
  assert.equal(db.prepare('SELECT count(*) AS n FROM studio_try_on_usage').get().n,0);
- assert.doesNotMatch(read('dist/client/portrait.js','utf8'),/api\.openai\.com|OPENAI_API_KEY/);
- assert.doesNotMatch(read('dist/client/admin/admin.js','utf8'),/admin\/example|fixture\.json|test-api/);
+ assert.doesNotMatch(read('frontend/portrait.js','utf8'),/api\.openai\.com|OPENAI_API_KEY/);
+ assert.doesNotMatch(read('frontend/admin/admin.js','utf8'),/admin\/example|fixture\.json|test-api/);
 });
 test('live dashboard handles existing orders, reviews, services and recorded refunds without changing order confirmations',async()=>{
  const {db,call,env}=setup();
@@ -332,7 +332,7 @@ test('failed photo uploads leave no case and can be retried',async()=>{
 
 test('order controls show current instructions without presenting old pickup messages as new',async()=>{
  const {runInNewContext}=await import('node:vm');
- const client=runInNewContext(read('dist/client/returns.js','utf8')+'\nOrderReturns',{
+ const client=runInNewContext(read('frontend/returns.js','utf8')+'\nOrderReturns',{
   document:{addEventListener(){}},orderMoney:new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}),
   safe:v=>String(v).replaceAll('<','&lt;')
  });
