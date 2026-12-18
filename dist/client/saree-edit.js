@@ -4,7 +4,7 @@
   const section = document.querySelector('#saree-edit');
   if (!section) return;
   const tabList = section.querySelector('.saree-dock');
-  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+  const tabs = [...tabList.querySelectorAll('a.saree-tab')];
   const film = section.querySelector('.saree-film');
   const panels = tabs.map(tab => {
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
@@ -86,12 +86,10 @@
 
   function select(index, focus = false) {
     if (index !== selected) {
-      tabs[selected].setAttribute('aria-selected', 'false');
-      tabs[selected].tabIndex = -1;
+      tabs[selected].removeAttribute('data-featured');
       panels[selected].panel.hidden = true;
       selected = index;
-      tabs[selected].setAttribute('aria-selected', 'true');
-      tabs[selected].tabIndex = 0;
+      tabs[selected].setAttribute('data-featured', '');
       const { panel } = panels[selected];
       panel.hidden = false;
       section.dataset.material = panel.dataset.world;
@@ -106,6 +104,11 @@
   }
 
   tabs.forEach((tab, index) => {
+    // Preview the weave in the scrolling gallery. Follow the actual link on click or Enter.
+    tab.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') select(index);
+    });
+    tab.addEventListener('focus', () => select(index));
     tab.addEventListener('click', () => select(index));
   });
 

@@ -165,7 +165,7 @@ export function createReceipt(order) {
   const headerLabels = ['No.','Description','Unit price','Qty','GST','Total (INR)'];
   const words = wrap(amountInWords(order.total),right-margin-20,10);
   const wordsHeight = 30+words.length*14;
-  const totalsHeight = 30+24+24+28+wordsHeight;
+  const totalsHeight = 30+24+24+28+wordsHeight+(order.discount?24:0);
   let cursor;
 
   function newPage() {
@@ -256,6 +256,7 @@ export function createReceipt(order) {
     cursor += height;
   }
   totalRow('Items subtotal',money(order.subtotal),24);
+  if (order.discount) totalRow('Discount ('+order.coupon+')','-'+money(order.discount),24);
   totalRow('GST total','Not charged',24);
   totalRow(order.paid?'Total paid (INR)':'Total due on delivery (INR)',money(order.total),28,true);
   gridRow(wordsHeight,[margin,right]);
