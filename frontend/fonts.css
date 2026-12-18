@@ -1,0 +1,21 @@
+@font-face {
+  font-family: Outfit;
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src:url(/media/37dd6db27e84ab20d8.woff2) format("woff2");
+}
+@font-face {
+  font-family: Outfit;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src:url(/media/61ad5f1a74950ebac8.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Tenor Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:url(/media/fc2741953d0b64ed27.woff2) format("woff2");
+}
